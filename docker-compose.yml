@@ -1,0 +1,17 @@
+version: "3.9"
+services:
+  odoo:
+    image: odoo:19.0
+    container_name: odooapp 
+    ports:
+      - "8069:8069"
+    environment:
+      - HOST=host.docker.internal
+      - USER=odoo
+      - PASSWORD=admin@123
+    volumes:
+      - ./extra-addons:/mnt/extra-addons
+      - ./config:/etc/odoo
+      - ./odoo-data:/var/lib/odoo
+    command: ["odoo", "-c", "/etc/odoo/odoo.conf"]
+    
